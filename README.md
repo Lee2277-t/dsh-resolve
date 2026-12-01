@@ -4,6 +4,12 @@
 
 [English](#english) · [DSH 插件](https://github.com/deepseek-ai/deepseek-harness) · AGPL-3.0
 
+**[下载时间线示例 ZIP](https://github.com/Lee2277-t/dsh-resolve/releases/download/demo-v1/dsh-resolve-timeline-sample.zip)** · [示例说明](https://github.com/Lee2277-t/dsh-resolve/releases/tag/demo-v1)
+
+示例从 `edit-spec.json` 生成两段画面、一个标题和一次交叉溶解。包内附素材。在解压目录运行 `node prepare-timeline.mjs`，再在 DaVinci Resolve 里通过 **文件 → 导入 → 时间线** 选择生成的 `Light and Motion.fcpxml`。准备脚本需要 Node.js 20 或更新版本。
+
+![样例时间线的离线预览，左侧是带标题的暖色画面，右侧是冷色画面](docs/timeline-sample-preview.png)
+
 ## 为什么需要它
 
 Resolve 有官方脚本 API，但它只在 **Studio** 版可用：
