@@ -158,7 +158,7 @@ npm test
 - `%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Scripts\Utility\dsh_resolve_bridge.py`：
   免费版的内置桥脚本，`installBridgeScript: false` 可关闭
 
-## v1 边界
+## 0.2.0 版本边界（原稿写 v1，指功能范围）
 
 独立音乐轨、标题入场动画、调色节点、变速、关键帧都不做——这些在 Resolve 里手动改更快，或需要 Studio 的直连后端。
 
