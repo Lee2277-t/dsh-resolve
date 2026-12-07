@@ -1,8 +1,41 @@
 # dsh-resolve — 达芬奇直接成片
 
-让 agent 用**一份声明式 spec** 直接把片子做出来，而不是在 DaVinci Resolve 界面里一点点点。
+[![CI](https://github.com/Lee2277-t/dsh-resolve/actions/workflows/ci.yml/badge.svg)](https://github.com/Lee2277-t/dsh-resolve/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[English](#english) · [DSH 插件](https://github.com/deepseek-ai/deepseek-harness) · MIT
+[English](README.en.md) · 中文（本页） · [DSH plugin](https://github.com/deepseek-ai/deepseek-harness) · [Releases](https://github.com/Lee2277-t/dsh-resolve/releases)
+
+## What it does
+
+Turn one declarative edit spec into a finished DaVinci Resolve timeline. The `file` backend (free edition) writes an importable `.fcpxml` plus rendered title PNGs and a manifest; the `api` backend builds the timeline inside a running Resolve Studio project, exports frames and starts renders.
+
+## Install
+
+```bash
+dsh plugin --profile web add /path/to/dsh-resolve
+# or: dsh plugin add /path/to/dsh-resolve
+```
+
+Requires Node.js 20+ and Python 3.10+ with Pillow. Resolve Studio is optional (only for the `api` backend).
+
+## 30-second example
+
+```json
+{ "name": "Light and Motion", "width": 1920, "height": 1080, "fps": 25,
+  "clips": [{ "file": "D:/media/a.mp4", "duration": 75 }],
+  "titles": [{ "text": "Title", "at": 15, "duration": 60, "style": "center" }],
+  "transitions": [{ "after": 0, "type": "Cross Dissolve", "duration": 12 }] }
+```
+
+```text
+resolve_build({ spec })
+→ <output>/Light and Motion.fcpxml + assets/
+→ DaVinci Resolve: File › Import › Timeline…
+```
+
+---
+
+让 agent 用**一份声明式 spec** 直接把片子做出来，而不是在 DaVinci Resolve 界面里一点点点。
 
 **[下载时间线示例 ZIP](https://github.com/Lee2277-t/dsh-resolve/releases/download/demo-v1/dsh-resolve-timeline-sample.zip)** · [示例说明](https://github.com/Lee2277-t/dsh-resolve/releases/tag/demo-v1)
 
@@ -161,30 +194,3 @@ npm test
 ## 0.2.0 版本边界（原稿写 v1，指功能范围）
 
 独立音乐轨、标题入场动画、调色节点、变速、关键帧都不做——这些在 Resolve 里手动改更快，或需要 Studio 的直连后端。
-
----
-
-## English
-
-**dsh-resolve** turns one declarative edit spec into a finished DaVinci Resolve timeline. No ribbon clicking, no computer-use.
-
-Two backends share the same spec:
-
-- **`file`** (default, works on the free edition): writes an importable `.fcpxml` plus rendered title PNGs and a manifest. Import with *File › Import › Timeline…*.
-- **`api`** (Resolve Studio, *External scripting = Local*): builds the timeline inside the running project, exports frames and starts renders.
-
-Eleven tools: `resolve_doctor` (which backend works here), `resolve_help` (spec reference), `resolve_build`, `resolve_preview` (offline contact sheet via ffmpeg), `resolve_import`, `resolve_state`, `resolve_frame`, `resolve_render`, `resolve_py`, and `resolve_live` / `resolve_live_status` for driving the free edition through a script panel that runs inside Resolve.
-
-**Requirements:** Node.js 20+, Python 3.10+ with Pillow, and — for the `api` backend — DaVinci Resolve Studio on Windows. ffmpeg is optional (only for `resolve_preview`).
-
-**Install:**
-
-```bash
-dsh plugin add /path/to/dsh-resolve
-```
-
-**Test:** `npm test` — builds a timeline in a temp folder and checks the FCPXML the way Resolve reads it. No Resolve required.
-
-**Privacy:** no telemetry, no network calls, no credentials. It writes only to the output directory, `%LOCALAPPDATA%\dsh-resolve\` (the free-edition queue) and, for the in-app bridge, Resolve's own Scripts folder (disable with `installBridgeScript: false`).
-
-MIT licensed.
