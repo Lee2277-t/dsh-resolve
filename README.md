@@ -10,6 +10,12 @@
 
 ![样例时间线的离线预览，左侧是带标题的暖色画面，右侧是冷色画面](docs/timeline-sample-preview.png)
 
+## 前置要求
+
+- **DSH NEXT ≥ 1.22**：插件用了 `ctx.get('attachments').saveImage()` 与内部 `{type:'image', attachment:{attachmentId}}` 图像块；低于该版本时图像相关工具会失败，本插件没有做版本探测。
+- **Node ≥ 20**（见 `package.json` 的 `engines`）。
+- **Windows**：`detect()` 的版本探测与桥接脚本写入目前只实现 Windows；macOS / Linux 未验证。
+- **桥接脚本默认不写盘**：只有配置里显式设置 `installBridgeScript: true` 才会向 `%APPDATA%\Blackmagic Design\...\Scripts\Utility\` 写入；此前是默认开启的静默写入。
 ## 为什么需要它
 
 Resolve 有官方脚本 API，但它只在 **Studio** 版可用：

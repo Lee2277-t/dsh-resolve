@@ -102,7 +102,7 @@ export function apply(ctx, config = {}) {
     pythonPath: config.pythonPath,
   }
 
-  if (config.installBridgeScript !== false) void installBridgeScript()
+  if (config.installBridgeScript === true) void installBridgeScript()
 
   ctx.tools.register({
     name: 'resolve_doctor',
