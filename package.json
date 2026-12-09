@@ -1,5 +1,5 @@
 {
-  "name": "dsh-resolve",
+  "name": "@lee2277/dsh-resolve",
   "version": "0.2.0",
   "description": "Direct authoring for DaVinci Resolve: turn a declarative edit spec into a finished, importable FCPXML timeline, and drive Resolve's scripting API when Studio is available.",
   "type": "module",
