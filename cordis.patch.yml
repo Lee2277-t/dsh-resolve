@@ -1,4 +1,4 @@
 - insert:
     - id: dsh-resolve
-      name: dsh-resolve
+      name: @lee2277/dsh-resolve
       config: {}
