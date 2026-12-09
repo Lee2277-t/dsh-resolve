@@ -196,6 +196,8 @@ npm test
 独立音乐轨、标题入场动画、调色节点、变速、关键帧都不做——这些在 Resolve 里手动改更快，或需要 Studio 的直连后端。
 
 
-## 关于 npm 上的同名包
+## 包名
 
-npm 上的 `dsh-resolve` 不是本仓库发布的。本项目通过 DSH 插件目录或 `git clone` 安装，请不要从 npm 安装同名包。
+npm 上的包名是 `@lee2277/dsh-resolve`（未加作用域的 `dsh-resolve` 与本项目无关，请不要安装）。
+安装走 DSH 插件目录、`git clone`，或 `dsh plugin --profile <profile> add github:Lee2277-t/dsh-resolve`。
+
