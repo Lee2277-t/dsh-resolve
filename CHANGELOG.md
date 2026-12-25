@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — 2026-12-25
+
+- Added universal zero-dependency stdio MCP server (`bin/mcp-server.mjs` + `server.json` + `llms.txt`) exposing all 11 tools across Antigravity, Claude Code, Codex, Cursor, OpenCode, Windsurf, Cline, and DSH.
+- Renamed repository from `dsh-resolve` to `resolve` (npm package name `@lee2277/dsh-resolve` preserved; GitHub redirects the old URL automatically).
+- Added MCP smoke tests to CI.
+
 ## 0.2.0 — 2026-11-18
 
 - Public release. No personal paths, no machine-specific assumptions.

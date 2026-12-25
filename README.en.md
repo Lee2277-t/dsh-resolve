@@ -1,11 +1,13 @@
-# dsh-resolve
+# resolve
 
-[![CI](https://github.com/Lee2277-t/dsh-resolve/actions/workflows/ci.yml/badge.svg)](https://github.com/Lee2277-t/dsh-resolve/actions/workflows/ci.yml)
+[![CI](https://github.com/Lee2277-t/resolve/actions/workflows/ci.yml/badge.svg)](https://github.com/Lee2277-t/resolve/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+> Formerly `dsh-resolve` (npm package name `@lee2277/dsh-resolve` is preserved for compatibility; GitHub redirects the old URL automatically).
 
 English | [中文](README.md)
 
-Turn one declarative edit spec into a finished DaVinci Resolve timeline. The same spec drives two backends: `file` writes an importable `.fcpxml` for the free edition, `api` builds the timeline inside a running Resolve Studio project.
+Turn one declarative edit spec into a finished DaVinci Resolve timeline — usable across **all AI harnesses** via stdio MCP (`bin/mcp-server.mjs`), as a standalone Node library (`src/build.mjs`), and as a DeepSeek Harness (DSH) plugin. The same spec drives two backends: `file` writes an importable `.fcpxml` for the free edition, `api` builds the timeline inside a running Resolve Studio project.
 
 ## What it does
 
@@ -28,11 +30,23 @@ Eleven tools: `resolve_doctor`, `resolve_help`, `resolve_build`, `resolve_previe
 - Optional: DaVinci Resolve Studio (the `api` backend)
 - Windows; macOS and Linux are unverified
 
-## Install
+## Universal MCP Server (Antigravity / Claude Code / Codex / Cursor / OpenCode / DSH)
+
+```json
+{
+  "mcpServers": {
+    "resolve": {
+      "command": "node",
+      "args": ["/path/to/resolve/bin/mcp-server.mjs"]
+    }
+  }
+}
+```
+
+## DSH Plugin Install
 
 ```bash
-dsh plugin --profile web add /path/to/dsh-resolve
-# or: dsh plugin add /path/to/dsh-resolve
+dsh plugin add github:Lee2277-t/resolve
 ```
 
 Desktop manages its own profile: install via Settings → Plugins. Without DSH, `src/build.mjs` is a plain Node module that can generate a `.fcpxml` on its own.

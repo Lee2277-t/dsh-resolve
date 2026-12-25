@@ -1,0 +1,12 @@
+# resolve
+
+> Zero-dependency DaVinci Resolve timeline authoring tool (formerly `dsh-resolve`, npm name `@lee2277/dsh-resolve` preserved). Turns a declarative edit spec into importable `.fcpxml` timelines and rendered title PNGs for free Resolve, or drives Resolve Studio via its scripting API. Works across **all AI harnesses** via stdio MCP (`bin/mcp-server.mjs`) and as a DeepSeek Harness (DSH) plugin.
+
+## Entrypoints
+
+- **Universal MCP Server (Antigravity / Claude Code / Codex / Cursor / OpenCode / Windsurf / Cline / DSH)**: `node bin/mcp-server.mjs`
+  - Supports stdio JSON-RPC 2.0 (NDJSON and `Content-Length` framing).
+  - Exposes 11 tools: `resolve_doctor`, `resolve_help`, `resolve_build`, `resolve_preview`, `resolve_import`, `resolve_state`, `resolve_frame`, `resolve_render`, `resolve_py`, `resolve_live`, `resolve_live_status`.
+- **Direct JS API**: `import { buildEdit } from './src/build.mjs'`
+- **DSH Plugin**: `dsh plugin add github:Lee2277-t/resolve`
+- **Tests**: `node test/self-test.mjs` and `node --test "test/mcp.test.mjs"`

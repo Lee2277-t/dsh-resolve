@@ -1,19 +1,35 @@
-# dsh-resolve — 达芬奇直接成片
+# resolve — 达芬奇直接成片
 
-[![CI](https://github.com/Lee2277-t/dsh-resolve/actions/workflows/ci.yml/badge.svg)](https://github.com/Lee2277-t/dsh-resolve/actions/workflows/ci.yml)
+[![CI](https://github.com/Lee2277-t/resolve/actions/workflows/ci.yml/badge.svg)](https://github.com/Lee2277-t/resolve/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[English](README.en.md) · 中文（本页） · [DSH plugin](https://github.com/deepseek-ai/deepseek-harness) · [Releases](https://github.com/Lee2277-t/dsh-resolve/releases)
+> 原名 `dsh-resolve`（npm 包名 `@lee2277/dsh-resolve` 保持兼容，旧 GitHub 地址自动 301 跳转）。现已内置全宿主通用 stdio MCP 服务（`bin/mcp-server.mjs` + `server.json`）。
+
+[English](README.en.md) · 中文（本页） · [DSH plugin](https://github.com/deepseek-ai/deepseek-harness) · [Releases](https://github.com/Lee2277-t/resolve/releases)
 
 ## What it does
 
 Turn one declarative edit spec into a finished DaVinci Resolve timeline. The `file` backend (free edition) writes an importable `.fcpxml` plus rendered title PNGs and a manifest; the `api` backend builds the timeline inside a running Resolve Studio project, exports frames and starts renders.
 
-## Install
+## 全宿主 MCP 接入
+
+```json
+{
+  "mcpServers": {
+    "resolve": {
+      "command": "node",
+      "args": ["/path/to/resolve/bin/mcp-server.mjs"]
+    }
+  }
+}
+```
+
+兼容 Antigravity / Claude Code / Codex / Cursor / OpenCode / Windsurf / Cline / DSH（stdio NDJSON 与 `Content-Length` 双帧格式），暴露全部 11 个工具。
+
+## Install (DSH plugin)
 
 ```bash
-dsh plugin --profile web add /path/to/dsh-resolve
-# or: dsh plugin add /path/to/dsh-resolve
+dsh plugin add github:Lee2277-t/resolve
 ```
 
 Requires Node.js 20+ and Python 3.10+ with Pillow. Resolve Studio is optional (only for the `api` backend).
